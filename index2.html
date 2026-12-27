@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeSmart — belajar, tes, dan jasa desain</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fc;--card:#fff;--ink:#17203a;--mute:#5b6480;--line:#dde1ef;--ac:#3545d6;--on:#fff;--hi:#ffc94d;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1427;--card:#19203a;--ink:#e9ecf8;--mute:#a3abc8;--line:#2c355a;--ac:#96a2ff;--on:#0f1427;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}button,a,.card,.svc,.opt,summary{-webkit-tap-highlight-color:transparent}button:focus,button:focus-visible,.card:focus,.card:focus-visible{outline:none}button:active,.card:active{filter:brightness(1.04)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+h1{font-size:2.3rem}h2{font-size:1.6rem;margin-bottom:12px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;padding:10px 16px}
+.logo{font-size:1.3rem;margin-right:0}
+#navclock{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.08em;color:#45c5ff;text-shadow:0 0 12px #258bff99;font-size:1rem;margin:auto;white-space:nowrap}
+#navclock small{display:block;font-size:.58rem;letter-spacing:.18em;text-align:center;color:var(--mute);font-weight:600}
+a{color:var(--ac);text-decoration:none;font-weight:600}
+main{max-width:760px;margin:auto;padding:0 16px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+p{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+button{cursor:pointer}
+.main{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+input,textarea{width:100%;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+summary{font-weight:600;cursor:pointer}
+ul{padding-left:20px;margin-top:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.big{font-size:2.6rem;font-weight:700}
+#cart{border:2px dashed var(--ac);border-radius:14px;padding:16px;min-height:90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.grip{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.ghost{position:fixed;pointer-events:none;z-index:20;background:var(--hi);color:#17203a;padding:8px 12px;border-radius:10px;transform:translate(-50%,-120%)}
+footer{text-align:center;padding:32px 16px 90px;color:var(--mute)}
+#fab{position:fixed;right:16px;bottom:16px;z-index:10;box-shadow:0 4px 14px #0004}
+#cs{position:fixed;right:16px;bottom:70px;z-index:10;width:min(300px,calc(100% - 32px))}
+[hidden]{display:none!important}
+:root{--bg:#050919;--card:#0d1430;--ink:#e6ecff;--mute:#9daada;--line:#24356f;--ac:#3d6fff;--on:#050919;color-scheme:dark}
+:root[data-theme=light]{--bg:#f7faff;--card:#fff;--line:#c6d8ff;--ac:#245dff;--mute:#536487;--ink:#101b3b;--on:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#050919;--card:#0d1430;--line:#24356f;--ac:#3d6fff;--mute:#9daada;--ink:#e6ecff;--on:#050919;color-scheme:dark}
+body{background-image:linear-gradient(#2f62ff14 1px,transparent 1px),linear-gradient(90deg,#2f62ff14 1px,transparent 1px);background-size:36px 36px}
+.logo{background:linear-gradient(90deg,var(--ac),#17b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:20px 0;border:0}
+button,.btn{background:linear-gradient(135deg,#2456ff,#0f86e0);color:#fff;border:0;font-weight:600;box-shadow:0 0 12px #2f62ff66;border-radius:10px}
+.btn{display:block;width:100%;text-align:center;padding:10px 14px;margin-top:10px}
+.box,button.card,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 0 18px #2f62ff26}
+button.card{color:var(--ink);text-align:left;font-weight:400;outline:none;-webkit-appearance:none;appearance:none}button.card:focus,button.card:focus-visible{outline:none;border-color:var(--line);box-shadow:0 0 18px #2f62ff26}button.card.on{border-color:var(--ac);box-shadow:0 0 20px #2f62ff66}
+button.card.on{border-color:var(--ac);box-shadow:0 0 20px #2f62ff99}
+.card div{color:var(--mute)}
+.off{opacity:.55}
+.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 18px}
+.swipe>*{flex:0 0 80%;max-width:320px;scroll-snap-align:start}
+#menu>*,#subs>*{flex-basis:44%}#tests>*{flex-basis:60%}
+.q{white-space:pre-line;font-weight:600;margin:8px 0}
+#clock{float:right;color:var(--ac)}
+#ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:0 16px 40px}
+.top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--bg)}
+#clock{float:none;font-size:1.4rem;font-weight:700}
+#quiz{max-width:720px;margin:auto}
+#quiz h3{margin-top:20px}
+select{font:inherit;width:100%;padding:8px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#login{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
+#login .box{width:min(420px,100%);position:relative;overflow:hidden;border:1px solid #3d6fff88;box-shadow:0 0 28px #246bff33,inset 0 0 24px #246bff0c;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--card) 82%,#174bff))}
+#login .box:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#23c7ff,#456cff,transparent)}
+#login h2{letter-spacing:.02em;text-shadow:0 0 16px #3278ff66}
+#user{border:1px solid #3978ff88;background:color-mix(in srgb,var(--card) 88%,#174bff);transition:.2s}#user:focus{outline:none;border-color:#20bfff;box-shadow:0 0 0 3px #258bff30,0 0 18px #258bff55}.auth-field{position:relative;margin:8px 0}.auth-field input{margin:0;padding-right:54px;border:1px solid #3978ff88;background:color-mix(in srgb,var(--card) 88%,#174bff);transition:.2s}.auth-field input:focus{outline:none;border-color:#20bfff;box-shadow:0 0 0 3px #258bff30,0 0 18px #258bff55}.eye{position:absolute;right:7px;top:50%;transform:translateY(-50%);padding:5px 9px;background:transparent!important;color:var(--ac)!important;box-shadow:none!important;border:1px solid var(--line)!important;font-size:.85rem}.auth-tag{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#42baff;margin-bottom:8px}
+body.locked :is(nav,main,footer,#fab,#cs){display:none}
+</style>
+</head>
+<body class="locked">
+<div id="login"><div class="box"><div class="auth-tag">BeSmart // Learning interface</div><h2 id="ltitle">Masuk ke BeSmart</h2><input id="user" placeholder="Username" autocomplete="username"><div class="auth-field"><input id="pass" type="password" placeholder="Password (min. 6 karakter)" autocomplete="current-password"><button class="eye" type="button" data-eye="pass" aria-label="Lihat password">Lihat</button></div><div class="auth-field" id="confirm-wrap" hidden><input id="confirm" type="password" placeholder="Konfirmasi password" autocomplete="new-password"><button class="eye" type="button" data-eye="confirm" aria-label="Lihat konfirmasi password">Lihat</button></div><p>Buat password khusus BeSmart, jangan pakai password Gmail.</p><p id="msg" role="status"></p><button class="btn" id="go">Masuk</button><button class="btn" id="swap">Belum punya akun? Registrasi</button></div></div>
+<nav><span class="logo">BeSmart</span><div id="navclock"><small>LOCAL TIME</small><span id="realtime">--:--:--</span></div><button id="theme" aria-label="Ganti mode gelap atau terang">◐</button><button id="out">Keluar</button></nav>
+<main>
+<section><h1>Belajar lebih pintar, ukur kemampuanmu disini.</h1><p>Geser, lalu pilih fitur.</p><div class="swipe" id="menu"></div></section>
+<section id="panduan"><h2>Panduan diri, karier, kuliah</h2><input id="cari" placeholder="Cari topik"><div class="row" id="cats"></div><div class="swipe" id="list"></div></section>
+<section id="pelajaran"><h2>Materi dan latihan</h2><div class="swipe" id="subs"></div><div id="isi"></div></section>
+<section id="tes"><h2>Tes dan simulasi</h2><p>Hasil dari web hanyalah sebagai contoh dan latihan, jadi tidak 100% akurat, kalau ingin 100% akurat bisa test ke psikolog langsung.</p><div class="swipe" id="tests"></div></section>
+<section id="jasa"><h2>Jasa yang saya tawarkan</h2><p>Harga dibahas di WhatsApp. Pembayaran bisa via DANA.</p><div id="svcs"></div></section>
+</main>
+<footer>© 2026 BeSmart. Created by Liamz. All rights reserved.</footer>
+<div id="cs" class="box" hidden><b>Bantuan dan lapor bug</b><textarea id="bug" rows="3" placeholder="Apa yang error?"></textarea>
+<button class="btn" id="send">Kirim ke WhatsApp</button>
+<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/liam.student1?avpt=MWpjdWZ5b3J3cjhubg==">Instagram</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@liamstudent.1">TikTok</a></div>
+<button id="fab">Bantuan / Bug</button>
+<div id="ov" hidden><div class="top"><button id="close">✕ Tutup</button><b id="clock"></b></div><div id="quiz" class="box"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const el=(tag,text,cls,fn)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;if(fn)e.onclick=fn;return e};
+const wa=t=>window.open('https://wa.me/628212762827?text='+encodeURIComponent(t),'_blank');
+
+/* mode gelap/terang */
+const root=document.documentElement;
+let th;try{th=localStorage.getItem('bs-theme')}catch(e){}
+root.dataset.theme=th||'dark';
+const clockNow=()=>{const d=new Date();$('#realtime').textContent=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);};clockNow();setInterval(clockNow,1000);
+$('#theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('bs-theme',t)}catch(e){}};
+
+/* materi: [kategori, judul, poin|poin] — tambah sendiri di sini */
+const M=[
+['Diri','Cara mencari minat','Coba banyak hal kecil selama 2 minggu per bidang|Catat kegiatan yang bikin lupa waktu|Tanya teman: kamu biasanya jago di apa?|Pilih satu, buat proyek mini, lalu evaluasi'],
+['Diri','Cara mengembangkan skill dan bakat','Tentukan target yang bisa diukur|Latihan 30–60 menit secara rutin|Minta masukan dan perbaiki satu kelemahan tiap minggu|Kumpulkan hasil karya jadi portofolio'],
+['Karier','Cara mendapatkan pekerjaan','Buat CV 1 halaman yang sesuai lowongan|Siapkan portofolio atau sertifikat|Lamar lewat situs resmi perusahaan dan portal terpercaya|Jangan pernah bayar untuk diterima kerja'],
+['Karier','Bekerja di perusahaan','Pahami tugas dan target sejak minggu pertama|Datang tepat waktu dan komunikasikan kendala|Kuasai spreadsheet, email, dan presentasi'],
+['Karier','Bekerja di tambang','Pilih jalur: operator, mekanik, K3, geologi, atau teknik tambang|Siapkan medical check-up dan sertifikat K3 sesuai posisi|Operator unit umumnya butuh SIM dan izin unit di site (SIMPER)|Cek program magang atau management trainee resmi'],
+['Karier','Bekerja di offshore','Latar teknik, mesin, listrik, atau pelayaran sangat membantu|Umumnya wajib BOSIET/HUET (keselamatan laut)|Harus lolos medical fit-to-work|Mulai dari posisi entry level seperti helper atau roustabout'],
+['Kuliah','Masuk ITB, UGM, atau UI','Jalur umum: SNBP (prestasi), SNBT (tes UTBK), dan mandiri|Mandiri: SM-ITB, UM-CBT UGM, SIMAK UI|Cek daya tampung dan syarat prodi di web resmi kampus dan SNPMB|Cari info KIP Kuliah kalau butuh bantuan biaya'],
+['Sains','Astronomi','Mulai dari fase Bulan, planet, dan rasi bintang|Pakai aplikasi peta langit seperti Stellarium|Pelajari gravitasi, cahaya, dan hukum Kepler'],
+['Sains','Fisika','Urutan: besaran, gerak, gaya, energi, listrik, gelombang|Pahami satuan sebelum menghafal rumus|Gambar situasi soal dulu'],
+['Sains','Kimia','Mulai dari atom dan tabel periodik|Lanjut ke ikatan, mol, asam-basa, reaksi|Latih menyetarakan persamaan reaksi'],
+['Sains','IPA dan biologi','Pelajari sel, sistem tubuh, ekosistem, genetika|Buat peta konsep|Jelaskan ulang dengan bahasamu sendiri'],
+['Sains','Matematika tingkat lanjut','Kuatkan aljabar dan trigonometri|Lanjut limit, turunan, integral|Lalu aljabar linear, peluang, statistika'],
+['Bahasa','Bahasa Inggris','Hafal 10 kata baru per hari dalam kalimat|Tonton dengan subtitle Inggris|Latihan bicara 10 menit sambil rekam suara|Pelajari tenses dasar dulu'],
+['Diri','Peta minat 30 hari','Minggu 1: daftar 10 aktivitas yang bikin penasaran|Minggu 2–3: coba 3 teratas, masing-masing 3 sesi|Nilai tiap sesi: senang, mampu, manfaat (1–5)|Minggu 4: pilih skor tertinggi dan buat satu karya|Pakai tipe minat RIASEC sebagai bahan refleksi'],
+['Diri','Latihan terarah (deliberate practice)','Pecah skill jadi sub-skill kecil|Latih bagian terlemah, bukan yang sudah lancar|Pasang target terukur dan batas waktu|Minta umpan balik dari yang lebih ahli|Ulangi dengan jeda (spaced repetition)|Evaluasi tiap minggu: lanjut, ubah, atau stop'],
+['Diri','Waktu dan disiplin','Tulis 3 prioritas tiap pagi|Fokus per blok 25–50 menit|Pisahkan yang penting dan yang mendesak (matriks Eisenhower)|Jaga tidur; begadang melemahkan daya ingat'],
+['Karier','CV ramah ATS dan wawancara','Format satu kolom dengan kata kunci sesuai lowongan|Tulis pencapaian dengan angka|Jawab pakai STAR: situasi, tugas, aksi, hasil|Riset perusahaan dan siapkan 2 pertanyaan|Kirim ucapan terima kasih setelah wawancara'],
+['Karier','Roadmap karier tambang','Jurusan relevan: alat berat, tambang, geologi, listrik, K3|Cari magang atau apprentice resmi|Siapkan MCU, SIM, dan pelatihan K3 dasar|Jenjang: operator/teknisi, foreman, supervisor (POP lalu POM)|Siap dengan roster dan kerja shift'],
+['Karier','Roadmap karier offshore','Pilih jalur: drilling, maintenance, marine, catering, HSE|Ambil BOSIET/HUET di lembaga terakreditasi sesuai syarat lowongan|Jalur pelaut perlu BST dan buku pelaut|Kuasai bahasa Inggris teknis|Waspadai calo yang minta bayaran penempatan'],
+['Kuliah','Memilih jurusan','Cocokkan minat, nilai, dan prospek|Baca daftar mata kuliah, bukan cuma nama prodi|Bandingkan daya tampung dan peminat|Tanya mahasiswa atau alumni|Siapkan pilihan cadangan'],
+['Kuliah','Strategi SNBP, SNBT, mandiri','SNBP: jaga rapor dan prestasi sejak kelas 10|SNBT: tryout rutin dan bedah subtes terlemah|Mandiri: cek syarat, biaya, jadwal tiap kampus|Jangan bergantung pada satu jalur|Jadwal berubah tiap tahun, cek laman resmi SNPMB'],
+['Kuliah','Biaya, beasiswa, dan adaptasi','Pelajari UKT dan iuran pengembangan|Daftar KIP Kuliah atau beasiswa sejak awal|Semester 1: atur jadwal, ikut satu organisasi|Jaga IPK karena banyak beasiswa mensyaratkannya']];
+let cat='Semua';
+function materi(){const q=$('#cari').value.toLowerCase();
+$('#list').innerHTML=M.filter(m=>['Diri','Karier','Kuliah'].includes(m[0])&&(cat==='Semua'||m[0]===cat)&&m.join(' ').toLowerCase().includes(q)).map(m=>`<article class="card"><b>${m[1]}</b><ul>${m[2].split('|').map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('')||'<p>Topik belum ada.</p>';
+$('#cats').replaceChildren(...['Semua','Diri','Karier','Kuliah'].map(c=>el('button',c,c===cat?'':'off',()=>{cat=c;materi()})))}
+$('#cari').oninput=materi;materi();
+
+/* bank soal: pertanyaan|jawaban benar|salah|salah|salah */
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const num=(q,a)=>[q,a,...mix([-10,-4,-3,-2,-1,1,2,3,5,10]).slice(0,3).map(d=>a+d)];
+const seq=a=>'Angka berikutnya: '+a.join(', ')+', ...';
+const BANK={
+'IQ':[[
+'Buku : dibaca = Pisau : ...|untuk memotong|dapur|besi|tajam',
+'Semua A adalah B, semua B adalah C. Maka...|Semua A adalah C|Semua C adalah A|Sebagian A bukan C|Tidak ada A yang C',
+'Mana yang tidak sekelompok?|Wortel|Apel|Mangga|Jeruk',
+'Jika KUCING = LVDJOH, maka BATU = ...|CBUV|AZST|CBTU|DCVW',
+'Sudut jarum jam pada pukul 03.00|90°|60°|120°|45°',
+'Huruf berikutnya: A, C, F, J, ...|O|M|N|P',
+'Ibu Budi punya 3 anak: Satu, Dua, dan ...|Budi|Tiga|Empat|Tidak diketahui'],
+[()=>{const s=r(2,20),d=r(3,9);return num(seq([s,s+d,s+2*d,s+3*d]),s+4*d)},
+()=>{const s=r(2,5),k=r(2,3);return num(seq([s,s*k,s*k*k,s*k**3]),s*k**4)},
+()=>{const c=r(1,9);return num(seq([1+c,4+c,9+c,16+c]),25+c)},
+()=>{const a=r(1,5),b=r(6,9);return num(seq([a,b,a+b,a+2*b,2*a+3*b]),3*a+5*b)}]],
+'TKA SMP':[[
+'Organel tempat fotosintesis|Kloroplas|Mitokondria|Nukleus|Ribosom',
+'Satuan SI untuk gaya|Newton|Joule|Watt|Pascal',
+'Contoh perubahan kimia|Besi berkarat|Es mencair|Gula larut|Kertas disobek',
+'Antonim "optimis"|Pesimis|Realistis|Antusias|Yakin',
+'Gagasan utama paragraf deduktif ada di...|awal paragraf|akhir paragraf|tengah paragraf|judul',
+'She ___ to school every day.|goes|go|going|gone',
+'Planet terbesar di tata surya|Jupiter|Saturnus|Bumi|Neptunus',
+'KPK dari 12 dan 18|36|6|72|24',
+'Alat pernapasan ikan|Insang|Paru-paru|Trakea|Kulit'],
+[()=>{const a=r(2,9),x=r(2,15),b=r(1,20);return num(`Jika ${a}x + ${b} = ${a*x+b}, maka x = ...`,x)},
+()=>{const p=r(1,9)*10,n=r(2,9)*100;return num(`${p}% dari ${n} adalah ...`,p*n/100)},
+()=>{const p=r(8,20),l=r(3,7);return num(`Luas persegi panjang ${p} cm × ${l} cm (cm²)`,p*l)}]],
+'TKA SMA':[[
+'pH larutan netral pada 25°C|7|0|14|1',
+'Rumus hukum II Newton|F = m·a|E = m·c²|V = I·R|P = F/A',
+'Nilai sin 30°|1/2|√3/2|1|√2/2',
+'Tahap respirasi penghasil ATP terbanyak|Transpor elektron|Glikolisis|Siklus Krebs|Fermentasi',
+'Unsur nomor atom 11 ada di golongan...|IA|IIA|VIIA|VIIIA',
+'If I ___ rich, I would travel.|were|am|will be|have been',
+'Permintaan naik, penawaran tetap, harga cenderung...|naik|turun|tetap|nol',
+'Proklamasi kemerdekaan Indonesia|17 Agustus 1945|28 Oktober 1928|20 Mei 1908|1 Juni 1945'],
+[()=>{const a=r(2,6),b=r(1,9),x=r(2,6);return num(`f(x) = ${a}x² + ${b}x. Nilai f'(${x}) = ...`,2*a*x+b)},
+()=>{const n=r(3,10);return num(`²log ${2**n} = ...`,n)},
+()=>{const a=r(2,9),d=r(3,8),n=r(10,20);return num(`Barisan aritmetika a = ${a}, b = ${d}. Suku ke-${n}?`,a+(n-1)*d)}]],
+'UTBK-SNBT':[[
+'Sinonim "signifikan"|berarti|sepele|sementara|samar',
+'Jika hujan, jalan basah. Jalan tidak basah. Maka...|tidak hujan|hujan|mungkin hujan|jalan licin',
+'Penulisan kata baku|apotek|apotik|aktifitas|nasehat',
+'"Detrimental effect" berarti dampak yang...|merugikan|menguntungkan|kecil|sementara',
+'Semua peserta membawa kartu. Rina tidak membawa kartu. Simpulan:|Rina bukan peserta|Rina peserta|Rina pasti lupa|Rina panitia',
+'Kalimat yang efektif|Para siswa hadir tepat waktu.|Para siswa-siswa hadir.|Banyak siswa-siswa hadir.|Siswa hadir pada waktu jam tepat.',
+'"Membaca rutin menambah kosakata dan melatih fokus." Gagasan utamanya:|manfaat membaca|harga buku|cara menulis|jenis kosakata'],
+[()=>{const m=r(60,85),d=r(2,6);return num(`Rata-rata dari ${m-d}, ${m}, dan ${m+d}`,m)},
+()=>{const a=r(2,4),b=r(5,7),k=r(3,9);return num(`Perbandingan A:B = ${a}:${b}. Jika A = ${a*k}, maka B = ...`,b*k)},
+()=>{const v=r(4,9)*10,t=r(2,5);return num(`Kecepatan ${v} km/jam selama ${t} jam menempuh ... km`,v*t)},
+()=>{const x=r(3,12);return num(`Jika x = ${x}, nilai x² − 2x = ...`,x*x-2*x)}]]};
+
+/* generator soal */
+const pick=a=>a[r(0,a.length-1)];
+const uniq=(n,f)=>{const m=new Map();for(let t=0;m.size<n&&t<3000;t++){const q=f();m.set(q[0],q)}return[...m.values()]};
+const pair=t=>t.split(',').map(x=>x.split('|'));
+const others=(a,i,k)=>mix(a.filter((_,j)=>j!==i)).slice(0,3).map(x=>x[k]);
+const W=pair('akurat|tepat|keliru,optimal|terbaik|terburuk,relevan|berkaitan|menyimpang,stagnan|mandek|berkembang,efisien|hemat|boros,absurd|mustahil|logis,konkret|nyata|abstrak,valid|sahih|palsu,permanen|tetap|sementara,kontra|menentang|mendukung,mutakhir|terbaru|usang,implisit|tersirat|tersurat,heterogen|beragam|seragam,eksplisit|gamblang|samar,prestisius|bergengsi|biasa,fluktuatif|berubah-ubah|stabil,skeptis|ragu|yakin,masif|besar-besaran|terbatas,proaktif|tanggap|pasif,defisit|kekurangan|surplus');
+const B=pair('apotek|apotik,nasihat|nasehat,aktivitas|aktifitas,praktik|praktek,risiko|resiko,izin|ijin,analisis|analisa,sistem|sistim,kualitas|kwalitas,jadwal|jadual,objek|obyek,subjek|subyek,ijazah|ijasah,hakikat|hakekat,karier|karir,antre|antri,cendekiawan|cendikiawan,atlet|atlit,napas|nafas,ekstrem|ekstrim');
+const E=pair('abundant|plentiful,scarce|rare,enhance|improve,decline|decrease,crucial|essential,obsolete|outdated,reluctant|unwilling,diligent|hardworking,vague|unclear,rapid|fast,inevitable|unavoidable,feasible|possible,mitigate|reduce,prohibit|forbid,sufficient|enough,genuine|authentic,adverse|harmful,commence|begin,persist|continue,accurate|precise');
+const N='Adi,Bela,Citra,Dimas,Eka,Fajar,Gita,Hana'.split(',');
+const urut=()=>{const[a,b,c]=mix(N);return[`${a} lebih tinggi dari ${b}, dan ${b} lebih tinggi dari ${c}. Siapa paling tinggi?`,a,b,c,'Tidak dapat ditentukan']};
+const jika=()=>{const[p,q]=pick(pair('hujan turun|jalan basah,listrik padam|kipas mati,hari libur|sekolah sepi,alarm berbunyi|satpam datang,panen gagal|harga beras naik,ujian dekat|perpustakaan ramai'));return[`Jika ${p}, maka ${q}. Ternyata tidak benar bahwa ${q}. Simpulannya...`,`Tidak benar bahwa ${p}`,`Pasti ${p}`,`Mungkin ${q}`,'Keduanya terjadi']};
+const silo=()=>{const[g,k]=pick(pair('atlet|disiplin,perawat|teliti,programmer|logis,anggota OSIS|rajin,pelaut|bisa berenang')),n=pick(N);return[`Semua ${g} ${k}. ${n} adalah ${g}. Maka...`,`${n} ${k}`,`${n} tidak ${k}`,`Semua yang ${k} adalah ${g}`,`${n} belum tentu ${k}`]};
+const huruf=()=>{const a=r(65,72),d=r(2,4),c=x=>String.fromCharCode(x),z=a+4*d;return[`Huruf berikutnya: ${c(a)}, ${c(a+d)}, ${c(a+2*d)}, ${c(a+3*d)}, ...`,c(z),c(z-1),c(z+1),c(z-2)]};
+const sandi=()=>{const w=pick('MEJA,BUKU,ROTI,KAPAL,PINTU,LAMPU,MOTOR,GELAS'.split(',')),g=(t,n)=>[...t].map(h=>String.fromCharCode((h.charCodeAt(0)-65+n+26)%26+65)).join(''),k=r(1,3);return[`Jika SAPI ditulis ${g('SAPI',k)}, maka ${w} ditulis...`,g(w,k),g(w,k+1),g(w,k-1),g(w,-k)]};
+const soalPM=[
+()=>{const h=r(5,40)*10,d=r(1,5)*10;return num(`Harga Rp${h} ribu, diskon ${d}%. Berapa ribu yang dibayar?`,h*(100-d)/100)},
+()=>{const a=r(2,6),k=r(2,3),h=k*r(2,8);return num(`${a} pekerja selesai dalam ${h} hari. Jika jadi ${a*k} pekerja, selesai dalam ... hari`,h/k)},
+()=>{const n=r(4,9),m=r(60,80);return num(`Rata-rata ${n} siswa ${m}. Satu siswa bergabung, rata-rata jadi ${m+1}. Nilai siswa baru?`,m+n+1)},
+()=>{const k=r(3,5),a=r(5,12);return num(`Umur ayah ${k} kali umur anak. Jumlah umur mereka ${(k+1)*a} tahun. Umur anak?`,a)},
+()=>{const m=r(1,9);return num(`Kotak berisi ${m} bola merah dan ${10-m} biru. Peluang terambil merah (%)?`,m*10)},
+()=>{const x=r(4,9)*5,y=r(2,3)*5,a=r(2,5),c=r(2,5);return num(`Tiket dewasa Rp${x} ribu, anak Rp${y} ribu. Total ${a} dewasa dan ${c} anak (ribu)?`,a*x+c*y)}];
+const PU=()=>uniq(30,()=>pick([urut,jika,silo,pick(BANK.IQ[1])])());
+const PPU=()=>mix(W.flatMap((w,i)=>[1,2].map(k=>[`${k===1?'Sinonim':'Antonim'} kata "${w[0]}"`,w[k],...others(W,i,k)]))).slice(0,20);
+const PBM=()=>mix(B).map((b,i,a)=>['Manakah penulisan kata yang baku?',b[0],...others(a,i,1)]);
+const PK=()=>uniq(20,()=>pick([...BANK['TKA SMP'][1],...BANK['TKA SMA'][1]])());
+const LBE=()=>mix(E.map((e,i)=>[`"${e[0]}" is closest in meaning to...`,e[1],...others(E,i,1)]));
+const PM=()=>uniq(20,()=>pick(soalPM)());
+const LBI=()=>mix('Bandung,Semarang,Makassar,Padang,Malang,Ambon'.split(',')).flatMap(k=>{const h=pick(['membaca 20 menit','tidur cukup','berjalan kaki','membuat catatan','berdiskusi kelompok']),e=pick(['konsentrasi','daya ingat','nilai ujian','suasana hati','kepercayaan diri']),n=r(3,8),t=`Studi kecil di ${k}: siswa yang rutin ${h} selama ${n} minggu menunjukkan peningkatan ${e}. Peneliti menegaskan sampelnya terbatas, sehingga hasilnya belum bisa digeneralisasi.\n\n`;return[
+[t+'Gagasan utama teks?',`Rutin ${h} dikaitkan dengan naiknya ${e}`,`Semua siswa di ${k} wajib ${h}`,'Cara memilih sampel besar',`Masalah ${e} tidak bisa diatasi`],
+[t+'Sikap peneliti terhadap hasilnya?','Berhati-hati','Sangat yakin','Menolak hasil','Tidak peduli'],
+[t+'Berapa lama pengamatannya?',`${n} minggu`,`${n+2} minggu`,`${n} hari`,`${n} bulan`],
+[t+'Mengapa belum bisa digeneralisasi?','Sampelnya terbatas','Waktunya terlalu lama','Tidak ada peserta','Datanya dari guru'],
+[t+'Pernyataan yang TIDAK didukung teks?','Kebiasaan ini pasti berhasil untuk semua orang',`Studi dilakukan di ${k}`,'Sampel studi terbatas','Peserta studi adalah siswa']]});
+// === TES IQ BE SMART: 30 SOAL (15 VISUAL 3x3 + 15 LOGIKA EKSTREM) ===
+const IQ_SHAPES=['circle','square','triangle','diamond','hex','cross'];
+const IQ_COLORS=['#39c6ff','#8b78ff','#35d6b0','#ffb454','#ff6f91'];
+const mod=(n,m)=>((n%m)+m)%m;
+
+const iqSvg=(v,missing=false)=>{
+ const shapePath=(shape,cx,cy,size)=>{
+  if(shape==='circle')return `<circle cx="${cx}" cy="${cy}" r="${size*.43}"/>`;
+  if(shape==='square')return `<rect x="${cx-size*.4}" y="${cy-size*.4}" width="${size*.8}" height="${size*.8}" rx="${size*.07}"/>`;
+  if(shape==='triangle')return `<path d="M ${cx} ${cy-size*.48} L ${cx+size*.46} ${cy+size*.38} L ${cx-size*.46} ${cy+size*.38} Z"/>`;
+  if(shape==='diamond')return `<path d="M ${cx} ${cy-size*.5} L ${cx+size*.43} ${cy} L ${cx} ${cy+size*.5} L ${cx-size*.43} ${cy} Z"/>`;
+  if(shape==='hex')return `<path d="M ${cx-size*.25} ${cy-size*.44} L ${cx+size*.25} ${cy-size*.44} L ${cx+size*.5} ${cy} L ${cx+size*.25} ${cy+size*.44} L ${cx-size*.25} ${cy+size*.44} L ${cx-size*.5} ${cy} Z"/>`;
+  return `<path d="M ${cx-size*.14} ${cy-size*.5} H ${cx+size*.14} V ${cy-size*.14} H ${cx+size*.5} V ${cy+size*.14} H ${cx+size*.14} V ${cy+size*.5} H ${cx-size*.14} V ${cy+size*.14} H ${cx-size*.5} V ${cy-size*.14} H ${cx-size*.14} Z"/>`;
+ };
+ if(missing)return `<svg viewBox="0 0 100 78" role="img" aria-label="Bagian matriks yang hilang" style="width:100%;height:78px"><text x="50" y="53" text-anchor="middle" font-size="39" fill="#39c6ff">?</text></svg>`;
+ const n=Math.max(1,Math.min(4,v.count));
+ const positions={
+  1:[[50,39]],2:[[32,39],[68,39]],3:[[50,19],[30,57],[70,57]],4:[[30,20],[70,20],[30,58],[70,58]]
+ }[n];
+ const col=IQ_COLORS[mod(v.color,IQ_COLORS.length)];
+ const patId=`iqpat-${mod(v.color,IQ_COLORS.length)}`;
+ const fill=v.fill===0?'none':v.fill===1?col:`url(#${patId})`;
+ const shapes=positions.map(([x,y],i)=>`<g transform="rotate(${v.rot*45+i*(v.fill===2?18:0)} ${x} ${y})" fill="${fill}" stroke="${col}" stroke-width="2.6" stroke-linejoin="round">${shapePath(IQ_SHAPES[mod(v.shape,6)],x,y,n===1?25:n===2?20:16)}</g>`).join('');
+ return `<svg viewBox="0 0 100 78" role="img" aria-label="Pola visual" style="width:100%;height:78px"><defs><pattern id="${patId}" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="${col}" stroke-width="1.2"/></pattern></defs>${shapes}</svg>`;
+};
+
+const makeIQValue=()=>({
+ shape:r(0,5),count:r(1,4),rot:r(0,7),fill:r(0,2),color:r(0,4)
+});
+const iqAdvance=(v,dr,dc)=>({
+ shape:mod(v.shape+dr.shape+dc.shape,6),
+ count:mod(v.count-1+dr.count+dc.count,4)+1,
+ rot:mod(v.rot+dr.rot+dc.rot,8),
+ fill:mod(v.fill+dr.fill+dc.fill,3),
+ color:mod(v.color+dr.color+dc.color,5)
+});
+const iqDelta=()=>({shape:r(1,5),count:r(1,3),rot:r(1,7),fill:r(1,2),color:r(1,4)});
+const iqPerturb=(v,field,delta)=>{
+ const d={...v};
+ if(field==='count') d.count=mod(v.count-1+delta,4)+1;
+ else if(field==='shape') d.shape=mod(v.shape+delta,6);
+ else if(field==='rot') d.rot=mod(v.rot+delta,8);
+ else if(field==='fill') d.fill=mod(v.fill+delta,3);
+ else d.color=mod(v.color+delta,5);
+ return d;
+};
+const visualIQ=()=>{
+ const base=makeIQValue(),dr=iqDelta(),dc=iqDelta();
+ const matrix=[];
+ for(let rr=0;rr<3;rr++)for(let cc=0;cc<3;cc++){
+  if(rr===2&&cc===2)continue;
+  let v={...base};
+  for(let j=0;j<rr;j++)v=iqAdvance(v,dr,{shape:0,count:0,rot:0,fill:0,color:0});
+  for(let j=0;j<cc;j++)v=iqAdvance(v,{shape:0,count:0,rot:0,fill:0,color:0},dc);
+  matrix.push(v);
+ }
+ let answer={...base};
+ for(let j=0;j<2;j++)answer=iqAdvance(answer,dr,{shape:0,count:0,rot:0,fill:0,color:0});
+ for(let j=0;j<2;j++)answer=iqAdvance(answer,{shape:0,count:0,rot:0,fill:0,color:0},dc);
+ const fields=['shape','count','rot','fill','color'];
+ const same=(a,b)=>fields.every(k=>a[k]===b[k]);
+ const distractors=[];
+ for(let i=0;i<3;i++){
+  let d={...answer};
+  const f1=fields[(i*2+r(0,4))%5];
+  d=iqPerturb(d,f1,r(1,f1==='shape'?5:f1==='count'?3:f1==='rot'?7:f1==='fill'?2:4));
+  if(same(d,answer)||distractors.some(x=>same(x,d)))d=iqPerturb(d,'rot',r(1,7));
+  distractors.push(d);
+ }
+ while(distractors.length<3){
+  let d=iqPerturb({...answer},fields[distractors.length],1);
+  if(same(d,answer)||distractors.some(x=>same(x,d)))d=iqPerturb(d,'color',1);
+  distractors.push(d);
+ }
+ const choices=mix([answer,...distractors]).map((v,i)=>({v,label:String.fromCharCode(65+i),correct:same(v,answer)}));
+ return {visual:true,prompt:'Matriks 3 × 3 (Hardcore) — analisis aturan baris & kolom untuk bentuk, jumlah, rotasi, isian, dan warna secara bersamaan.',matrix,choices,answer:choices.findIndex(c=>c.correct)};
+};
+
+// 15 Soal Teks Logika & Penalaran Tingkat Ekstrem
+const HARD_IQ_TEXT=[
+ 'Deret angka: 2, 12, 36, 80, 150, ... (pola n³ + n²). Angka berikutnya?|252|242|264|236',
+ 'Jika 3 = 18, 4 = 32, 5 = 50, 6 = 72, maka 9 = ...|162|144|180|126',
+ 'Sandi geser bertingkat (+1, +2, +3, +4, ...): jika LOGIK ditulis MQI MP (tanpa spasi: MQIMP), maka CERDAS ditulis...|DGUGFX|DFUGFX|DGVGFX|DFTFEX',
+ 'Deret bilangan: 3, 7, 16, 35, 74, ... (pola ×2 + 1, ×2 + 2, dst). Angka berikutnya?|153|148|151|157',
+ 'Di sebuah ruangan ada 5 orang: A, B, C, D, E. Setiap orang berjabat tangan tepat satu kali dengan setiap orang lainnya. Berapa total jabat tangan yang terjadi?|10|12|15|20',
+ 'Jarum jam menunjukkan pukul 02.30. Berapa sudut terkecil yang dibentuk oleh jarum jam dan jarum menit?|105°|90°|115°|120°',
+ 'Semua X adalah Y. Sebagian Y adalah Z. Tidak ada Z yang W. Kesimpulan yang PASTI benar adalah...|Sebagian Y bukan W|Semua X adalah Z|Sebagian X bukan W|Tidak ada Y yang W',
+ 'Seorang ayah berkata: "Umurku sekarang 4 kali umur anakku. 20 tahun lagi, umurku hanya 2 kali umur anakku." Berapa umur anak sekarang?|10 tahun|8 tahun|12 tahun|15 tahun',
+ 'Huruf berikutnya dari deret: Z, W, S, N, H, ... (selisih -3, -4, -5, -6, -7)|A|B|C|D',
+ 'Sebuah kubus dicat merah di seluruh 6 sisinya, lalu dipotong menjadi 64 kubus kecil yang sama besar. Berapa banyak kubus kecil yang HANYA memiliki 2 sisi bercat merah?|24|16|12|8',
+ 'Jika 5 mesin membutuhkan 5 menit untuk membuat 5 komponen, berapa menit yang dibutuhkan oleh 100 mesin untuk membuat 100 komponen?|5 menit|100 menit|20 menit|1 menit',
+ 'Deret: 1, 4, 2, 8, 6, 24, 22, ... Angka berikutnya?|88|44|96|66',
+ 'Dalam sebuah lomba lari, kamu menyalip orang di posisi ke-2, lalu orang di posisi ke-1 menyalipmu kembali. Sekarang kamu berada di posisi berapa?|Ke-2|Ke-1|Ke-3|Ke-4',
+ 'A lebih tua dari B, C lebih muda dari D, B lebih tua dari D. Urutan dari yang paling muda adalah...|C, D, B, A|D, C, B, A|C, B, D, A|B, D, C, A',
+ 'Jika HARI ini adalah Rabu, 100 hari lagi jatuh pada hari...|Jumat|Kamis|Sabtu|Minggu'
+].map(s=>s.split('|'));
+
+const IQ=()=>mix([
+ ...Array.from({length:15},visualIQ),
+ ...HARD_IQ_TEXT
+]);
+
+
+const EQ=()=>mix([
+['Mengenali emosi diri','Aku bisa menyebut nama perasaan yang sedang kurasakan;Aku tahu apa yang memicu amarahku;Aku sadar saat suasana hati memengaruhi keputusanku;Aku peka pada tanda tubuh saat cemas;Aku bisa membedakan lelah, sedih, dan kesal;Aku tahu kelebihan dan kelemahanku;Aku mau mengakui saat iri atau takut;Aku tahu situasi yang membuatku nyaman;Aku meluangkan waktu untuk merenungkan hariku;Aku jujur pada diri sendiri soal perasaanku'],
+['Memahami emosi orang lain','Aku bisa membaca perasaan orang dari raut wajahnya;Aku peka pada perubahan nada bicara teman;Aku mendengarkan tanpa memotong;Aku mencoba melihat dari sudut pandang orang lain;Aku sadar saat seseorang merasa tersisih;Aku bertanya dulu sebelum menyimpulkan perasaan orang;Aku tahu kapan orang butuh ditemani atau sendiri;Aku ikut senang atas keberhasilan orang lain;Aku memperhatikan dampak ucapanku;Teman nyaman bercerita kepadaku'],
+['Memanfaatkan emosi','Aku menjadikan gugup sebagai dorongan untuk bersiap;Aku memakai semangatku untuk menuntaskan target;Aku bisa mengubah rasa kecewa menjadi evaluasi;Aku tetap punya motivasi saat tugas terasa sulit;Aku menggunakan rasa ingin tahu untuk belajar;Aku bisa menetapkan tujuan saat bersemangat;Aku mengubah kegagalan menjadi kesempatan belajar;Aku memilih respons yang membantu mencapai tujuan;Aku bisa menjaga semangat tanpa memaksakan diri;Aku tahu kapan perlu beristirahat agar fokus kembali'],
+['Mengelola emosi','Aku bisa menenangkan diri saat marah;Aku berpikir dulu sebelum membalas pesan yang memancing emosi;Aku tetap fokus saat tertekan;Aku menyampaikan kecewa dengan sopan;Aku punya cara sehat untuk melepas stres;Aku bisa meredakan ketegangan di kelompok;Aku meminta bantuan saat kewalahan;Aku bisa menerima kritik tanpa langsung bereaksi;Aku memberi jeda sebelum mengambil keputusan emosional;Aku bisa kembali tenang setelah konflik']
+].flatMap(([a,t])=>t.split(';').map(q=>a+'|'+q)));
+const tka=n=>mix([...BANK[n][0].map(x=>x.split('|')),...BANK[n][1].map(f=>f())]).slice(0,10);
+const TES={
+'UTBK-SNBT':['160 soal, 195 menit, 7 subtes',[['Penalaran Umum',30,PU],['Pengetahuan dan Pemahaman Umum',15,PPU],['Pemahaman Bacaan dan Menulis',25,PBM],['Pengetahuan Kuantitatif',20,PK],['Literasi Bahasa Indonesia',42.5,LBI],['Literasi Bahasa Inggris',20,LBE],['Penalaran Matematika',42.5,PM]]],
+'IQ':['30 soal campuran acak (15 matriks visual 3×3 ekstrem + 15 logika tingkat lanjut)',[['IQ',45,IQ]]],
+'EQ':['Refleksi diri, empati, pemanfaatan, dan pengelolaan emosi ',[['EQ',0,EQ]]],
+'TKA SMP':['Per mata uji'],
+'TKA SMA':['5 mata uji']};
+
+/* mesin tes */
+const Z=$('#quiz'),O=$('#ov');let S,T,live;
+const fmt=ms=>{const d=Math.max(0,Math.ceil(ms/1000));return `${d/60|0}:${String(d%60).padStart(2,'0')}`};
+const bar=p=>{const b=el('div','','bar'),i=el('i');i.style.width=p+'%';b.append(i);return b};
+function start(n,sec){clearInterval(T);S={n,sec,s:0,res:[],wrong:[],asp:{}};panel();live=1;begin()}
+function begin(){const[,min,make]=S.sec[S.s];S.q=make();S.i=0;S.ok=0;S.end=min&&Date.now()+min*60000;if(min)T=setInterval(tick,500);show();O.scrollTop=0}
+function tick(){const ms=S.end-Date.now(),c=$('#clock');if(c)c.textContent=fmt(ms);if(ms<=0)finish()}
+function finish(){clearInterval(T);$('#clock').textContent='';S.res.push([S.sec[S.s][0],S.ok,S.q.length]);
+if(++S.s<S.sec.length){const[n,m]=S.sec[S.s];Z.replaceChildren(el('b','Subtes selesai. Berikutnya: '+n),el('p',m+' menit'),el('button','Mulai subtes','btn',()=>begin()))}else hasil()}
+function show(){if(S.i>=S.q.length)return finish();
+$('#clock').textContent=S.end?fmt(S.end-Date.now()):'';
+Z.innerHTML=`<p>${S.sec[S.s][0]}, soal ${S.i+1}/${S.q.length}</p><div class="bar"><i style="width:${S.i/S.q.length*100}%"></i></div>`;
+const x=S.q[S.i],next=()=>{S.i++;show()};
+if(S.n==='EQ'){const[a,q]=x.split('|');Z.append(el('div',q,'q'));
+['Tidak pernah','Jarang','Kadang','Sering','Selalu'].forEach((o,v)=>Z.append(el('button',o,'opt',()=>{S.asp[a]=(S.asp[a]||0)+v+1;next()})))}
+else if(S.n==='IQ'&&x.visual){
+ Z.append(el('div',x.prompt,'q'));
+ const matrixBox=el('div');matrixBox.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0';
+ x.matrix.forEach((v,i)=>{const cell=el('div');cell.className='box';cell.style.cssText='padding:4px;min-width:0;display:grid;place-items:center;border-color:var(--line)';cell.innerHTML=iqSvg(v);matrixBox.append(cell);if(i===7){const miss=el('div');miss.className='box';miss.style.cssText='padding:4px;min-width:0;display:grid;place-items:center;border:1px dashed #20bfff';miss.innerHTML=iqSvg(null,true);matrixBox.append(miss)}});
+ Z.append(matrixBox,el('b','Pilih satu jawaban'));
+ const opts=el('div');opts.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px';
+ x.choices.forEach((c,i)=>{const b=el('button',c.label,'card',()=>{if(i===x.answer)S.ok++;else S.wrong.push([x.prompt,'Pilihan '+c.label,'Pola matriks gabungan yang konsisten']);next()});b.style.cssText='display:flex;align-items:center;gap:6px;min-width:0;padding:7px';b.innerHTML=`<span style="font-weight:700">${c.label}.</span>${iqSvg(c.v)}`;opts.append(b)});
+ Z.append(opts);
+}
+else{const[q,...o]=x;Z.append(el('div',q,'q'));
+mix(o).forEach(v=>Z.append(el('button',String(v),'opt',()=>{if(v===o[0])S.ok++;else S.wrong.push([q,v,o[0]]);next()})));
+Z.append(el('button','Lewati','opt off',()=>{S.wrong.push([q,'dilewati',o[0]]);next()}))}}
+function hasil(){live=0;$('#clock').textContent='';Z.innerHTML=`<p>Hasil ${S.n}</p>`;
+if(S.n==='EQ'){const a=Object.entries(S.asp),raw=a.reduce((t,x)=>t+x[1],0),total=Math.round(raw/200*100);Z.append(el('div',`Skor EQ: ${total}/100`,'big'),el('p','Skor total dihitung dari seluruh jawaban refleksi. Ini alat pengembangan diri, bukan tes psikologi atau diagnosis resmi.'));
+a.forEach(([k,v])=>{const score=Math.round(v/50*100);Z.append(el('div',`${k}: ${score}/100`),bar(score))});
+Z.append(el('p','Gunakan hasil ini sebagai bahan refleksi dan tentukan dimensi yang ingin terus dikembangkan.'))}
+else if(S.n==='IQ'){
+ const correct=S.ok,score=Math.round(70+(correct/S.q.length)*75);
+ Z.append(
+  el('div',`Skor penalaran: ${score}`,'big'),
+  el('b',correct>=25?'Luar biasa! Pola ekstrem berhasil kamu taklukkan.':correct>=18?'Sangat kuat; penalaran visual & logika di atas rata-rata.':correct>=11?'Cukup baik; coba bedah aturan tiap atribut lebih pelan.':'Terus latih analisis pola secara bertahap.'),
+  el('p',`Jawaban benar ${correct} dari ${S.q.length} soal.`),
+  el('p','Skor ini hanya skor performa pada kumpulan soal buatan BeSmart, bukan angka IQ psikometrik, bukan norma usia, dan bukan hasil tes resmi Mensa.'));}
+else{const sum=i=>S.res.reduce((t,x)=>t+x[i],0),pct=Math.round(sum(1)/sum(2)*100);
+Z.append(el('div',pct+'%','big'),el('b',pct>=80?'Keren banget, pertahankan!':pct>=60?'Sudah bagus, tinggal diasah.':'Ini titik awal, latihan lagi ya.'),el('p',`Benar ${sum(1)} dari ${sum(2)} soal`));
+if(S.res.length>1)S.res.forEach(([n,o,t])=>Z.append(el('div',`${n}: ${o}/${t}`),bar(o/t*100)));
+S.wrong.forEach(([q,v,k])=>{const d=el('details');d.append(el('summary',q.slice(-90)),el('p',`Jawabanmu: ${v}. Yang benar: ${k}.`));Z.append(d)})}
+Z.append(el('button','Ulangi dengan soal acak','btn',()=>start(S.n,S.sec)))}
+
+/* menu geser */
+const card=(t,d,fn)=>{const b=el('button','','card',fn);b.append(el('b',t),el('div',d));return b};
+const MENU=[['panduan','Panduan','Diri, karier, kuliah'],['pelajaran','Pelajaran','Materi dan latihan'],['tes','Tes','UTBK, IQ, EQ, TKA'],['jasa','Jasa','Desain dan web']];
+function buka(id){MENU.forEach(([k],i)=>{$('#'+k).hidden=k!==id;$('#menu').children[i].classList.toggle('on',k===id)})}
+$('#menu').replaceChildren(...MENU.map(([k,t,d])=>card(t,d,()=>buka(k))));buka('panduan');
+$('#tests').replaceChildren(...Object.entries(TES).map(([n,[d,sec]])=>card(n,d,()=>sec?start(n,sec):tkaMenu(n))));
+
+/* pelajaran */
+const two=(P,q1,q2)=>P.flatMap(([a,b],i)=>[[q1(a),b,...others(P,i,1)],[q2(b),a,...others(P,i,0)]]);
+const MAT2=[
+()=>{const a=r(2,9);return num(`lim x→${a} (x² − ${a*a})/(x − ${a}) = ...`,2*a)},
+()=>{const k=r(2,6),n=r(2,5);return num(`Integral ${2*k}x dx dari 0 sampai ${n} = ...`,k*n*n)},
+()=>{const[a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=r(1,4);return num(`Segitiga siku-siku bersisi ${a*k} dan ${b*k}. Sisi miringnya?`,c*k)},
+()=>{const a=r(2,9),b=r(1,5),c=r(1,5),d=r(2,9);return num(`Determinan matriks [${a} ${b}; ${c} ${d}]`,a*d-b*c)},
+()=>{const a=r(2,9),b=r(2,9);return num(`Jumlah akar x² − ${a+b}x + ${a*b} = 0`,a+b)}];
+const FIS=[
+(a,b)=>[`Jarak ${a*b} m ditempuh ${b} s. Kecepatan (m/s)?`,a],
+(a,b)=>[`Benda ${a} kg dipercepat ${b} m/s². Gaya (N)?`,a*b],
+(a,b)=>[`Energi kinetik benda ${2*a} kg berkecepatan ${b} m/s (J)?`,a*b*b],
+(a,b)=>[`Energi potensial benda ${a} kg setinggi ${b} m, g = 10 (J)?`,a*b*10],
+(a,b)=>[`Gaya ${a*5} N menggeser benda ${b} m searah gaya. Usaha (J)?`,a*5*b],
+(a,b)=>[`Usaha ${a*b*10} J dalam ${b} s. Daya (W)?`,a*10],
+(a,b)=>[`Hambatan ${a} Ω dialiri ${b} A. Tegangan (V)?`,a*b],
+(a,b)=>[`Massa ${a*b*100} g, volume ${b*100} cm³. Massa jenis (g/cm³)?`,a],
+(a,b)=>[`Gaya ${a*b} N pada luas ${b} m². Tekanan (Pa)?`,a],
+(a,b)=>[`Benda ${a} kg melaju ${b} m/s. Momentum (kg·m/s)?`,a*b],
+(a,b)=>[`Dari diam, dipercepat ${a} m/s² selama ${b} s. Kecepatan akhir (m/s)?`,a*b],
+(a,b)=>[`Frekuensi ${a} Hz, panjang gelombang ${b} m. Cepat rambat (m/s)?`,a*b]];
+const EL=pair('H|1|1|Hidrogen,He|2|4|Helium,Li|3|7|Litium,C|6|12|Karbon,N|7|14|Nitrogen,O|8|16|Oksigen,F|9|19|Fluorin,Na|11|23|Natrium,Mg|12|24|Magnesium,Al|13|27|Aluminium,Si|14|28|Silikon,P|15|31|Fosfor,S|16|32|Belerang,Cl|17|35|Klorin,K|19|39|Kalium,Ca|20|40|Kalsium');
+const KIM=()=>{const i=r(0,EL.length-1),[u,z,a,n]=EL[i];return pick([
+()=>num(`Atom ${n}: nomor atom ${z}, nomor massa ${a}. Jumlah neutron?`,a-z),
+()=>[`Lambang unsur ${n}?`,u,...others(EL,i,0)],
+()=>num(`Nomor atom ${n}?`,+z),
+()=>{const[c,m]=pick(pair('air|18,CO₂|44,CaCO₃|100,NaOH|40,glukosa|180,NH₃|17,O₂|32')),k=r(2,9);return num(`${k*m} g ${c} (Mr ${m}) = ... mol`,k)}])()};
+const BIO=pair('Mitokondria|respirasi sel,Ribosom|sintesis protein,Kloroplas|fotosintesis,Nukleus|mengatur kegiatan sel,Lisosom|pencernaan intrasel,Badan Golgi|pengemasan dan sekresi,Membran sel|mengatur keluar masuk zat,Xilem|mengangkut air dari akar,Floem|mengangkut hasil fotosintesis,Stomata|pertukaran gas pada daun,Jantung|memompa darah,Alveolus|pertukaran O₂ dan CO₂,Nefron|menyaring darah,Hati|menetralkan racun,Usus halus|menyerap sari makanan,Lambung|mencerna protein dengan pepsin,Pankreas|menghasilkan insulin,Eritrosit|mengangkut oksigen,Leukosit|melawan penyakit,Trombosit|membantu pembekuan darah,Neuron|menghantarkan impuls,Otak kecil|menjaga keseimbangan,DNA|menyimpan informasi genetik,tRNA|membawa asam amino,Enzim|mempercepat reaksi,Produsen|membuat makanan sendiri,Dekomposer|menguraikan sisa makhluk hidup,Tiroid|mengatur metabolisme,Empedu|mengemulsi lemak,Kelenjar keringat|mengeluarkan keringat');
+const AST=pair('planet terbesar|Jupiter,planet terdekat ke Matahari|Merkurius,planet terpanas|Venus,planet merah|Mars,planet bercincin paling mencolok|Saturnus,planet dengan sumbu miring sekitar 98°|Uranus,planet terjauh dari Matahari|Neptunus,pusat tata surya|Matahari,satelit alami Bumi|Bulan,satelit terbesar Saturnus|Titan,satelit terbesar di tata surya|Ganymede,planet katai di sabuk asteroid|Ceres,planet katai terkenal di sabuk Kuiper|Pluto,galaksi tempat kita berada|Bima Sakti,galaksi besar terdekat|Andromeda,bintang terdekat setelah Matahari|Proxima Centauri,bintang paling terang di langit malam|Sirius,benda es berekor saat dekat Matahari|Komet,batuan yang terbakar di atmosfer|Meteor,batuan yang sampai ke permukaan Bumi|Meteorit,ledakan dahsyat bintang masif|Supernova,objek yang cahaya pun tak bisa lolos|Lubang hitam,bintang neutron yang berdenyut|Pulsar,awan gas tempat bintang lahir|Nebula,sisa inti bintang seukuran Matahari|Katai putih,jarak tempuh cahaya setahun|Tahun cahaya,jarak rata-rata Bumi ke Matahari|Satuan astronomi,Bulan menutupi Matahari|Gerhana matahari,Bumi menghalangi cahaya ke Bulan|Gerhana bulan,teori awal mula alam semesta|Big Bang');
+const SUB={
+Matematika:['Aljabar: (a±b)² = a² ± 2ab + b²; a² − b² = (a−b)(a+b)|Persamaan kuadrat: x = (−b ± √(b²−4ac)) / 2a. D = b²−4ac: D>0 dua akar real, D=0 kembar, D<0 tidak real. Jumlah akar −b/a, hasil kali c/a|Fungsi kuadrat: titik puncak di x = −b/2a; a>0 parabola terbuka ke atas|Barisan aritmetika Uₙ = a+(n−1)b dan Sₙ = n/2 (2a+(n−1)b); geometri Uₙ = a·rⁿ⁻¹|Eksponen dan logaritma: aᵐ·aⁿ = aᵐ⁺ⁿ; log(xy) = log x + log y|Trigonometri: sin = depan/miring, cos = samping/miring, tan = depan/samping; sin²x + cos²x = 1|Limit bentuk 0/0 difaktorkan dulu. Turunan xⁿ = n·xⁿ⁻¹; turunan nol menandai titik stasioner|Integral xⁿ = xⁿ⁺¹/(n+1) + C; integral tentu dipakai menghitung luas|Peluang: kombinasi nCr = n!/(r!(n−r)!). Statistika: mean, median, modus, simpangan baku|Matriks 2×2: det = ad − bc; punya invers jika det ≠ 0',()=>{const G=[...soalPM,...BANK['TKA SMA'][1],...BANK['TKA SMP'][1],...MAT2];return uniq(30,()=>pick(G)())}],
+Fisika:['Besaran pokok: panjang, massa, waktu, arus, suhu, jumlah zat, intensitas cahaya. Vektor punya arah, skalar tidak|Gerak lurus: GLB s = v·t. GLBB v = v₀+at, s = v₀t+½at², v² = v₀²+2as|Hukum Newton: I inersia, II ΣF = m·a, III aksi dan reaksi. Gaya gesek f = μN|Energi: W = F·s·cos θ, Ek = ½mv², Ep = mgh. Energi mekanik kekal tanpa gesekan. Daya P = W/t|Momentum p = mv, impuls F·Δt = Δp. Momentum total kekal saat tumbukan|Fluida: P = F/A, hidrostatis P = ρgh. Archimedes: gaya apung = berat fluida yang dipindahkan|Kalor Q = m·c·ΔT; berpindah lewat konduksi, konveksi, radiasi|Listrik: V = I·R, P = V·I. Seri R = R₁+R₂; paralel 1/R = 1/R₁+1/R₂|Gelombang: v = f·λ, T = 1/f; cahaya bisa dipantulkan dan dibiaskan',()=>uniq(30,()=>num(...pick(FIS)(r(2,12),r(2,9))))],
+Kimia:['Atom: proton (+), neutron (netral), elektron (−). Nomor atom = proton; nomor massa = proton + neutron|Tabel periodik: golongan utama menunjukkan elektron valensi, periode menunjukkan jumlah kulit|Ikatan ion: serah terima elektron (NaCl). Kovalen: pakai bersama (H₂O). Logam: lautan elektron|Mol: n = massa/Mr = partikel/(6,02×10²³); gas pada STP 22,4 L/mol|Setarakan jumlah atom kiri dan kanan, contoh 2H₂ + O₂ → 2H₂O|Asam basa: pH = −log[H⁺]; pada 25°C pH<7 asam, >7 basa. Netralisasi menghasilkan garam dan air|Redoks: oksidasi melepas elektron, reduksi menerima elektron|Laju reaksi naik karena suhu, konsentrasi, luas permukaan, katalis|Hidrokarbon: alkana CₙH₂ₙ₊₂, alkena CₙH₂ₙ, alkuna CₙH₂ₙ₋₂',()=>uniq(30,KIM)],
+Biologi:['Sel prokariotik tanpa membran inti, eukariotik punya. Organel: nukleus, mitokondria, ribosom, RE, badan Golgi|Transpor: difusi, osmosis (air menuju larutan lebih pekat), transpor aktif memakai ATP|Respirasi aerob: glikolisis, siklus Krebs, transpor elektron. Fotosintesis: reaksi terang dan siklus Calvin|Genetika: DNA ditranskripsi jadi mRNA lalu ditranslasi jadi protein; hukum Mendel menjelaskan pewarisan|Sistem tubuh: pencernaan, peredaran darah, pernapasan, ekskresi, saraf, hormon, imun|Tumbuhan: xilem membawa air, floem membawa hasil fotosintesis, stomata mengatur penguapan|Ekologi: produsen, konsumen, dekomposer; energi berkurang di tiap tingkat trofik|Evolusi: variasi, seleksi alam, adaptasi|Klasifikasi: kingdom, filum, kelas, ordo, famili, genus, spesies',()=>mix(two(BIO,a=>`Fungsi utama ${a}?`,b=>`Yang berperan ${b} adalah...`)).slice(0,30)],
+Astronomi:['Tata surya: Matahari, 8 planet (4 batuan, 4 raksasa), planet katai, asteroid, komet|Rotasi Bumi sekitar 24 jam (siang-malam); revolusi 365,25 hari; sumbu miring 23,5° membuat musim|Fase Bulan muncul karena sudut Matahari, Bumi, Bulan berubah; gerhana terjadi saat ketiganya segaris|Kepler: orbit elips; luas sapuan sama dalam waktu sama; T² sebanding a³|Gravitasi Newton: F = G·m₁·m₂/r²|Bintang lahir di nebula, menjalankan fusi hidrogen, berakhir jadi katai putih, bintang neutron, atau lubang hitam|Warna menunjukkan suhu: bintang biru lebih panas daripada merah|Bima Sakti galaksi spiral; alam semesta terus mengembang|1 SA ≈ 150 juta km; 1 tahun cahaya ≈ 9,46 triliun km',()=>mix(AST.map(([d,a],i)=>[`Sebutan untuk ${d}?`,a,...others(AST,i,1)]))]};
+const LANG={
+Inggris:[
+['A1 — Pemula','To be: I am; you, we, they are; he, she, it is|Simple present untuk kebiasaan: She works. Negatif: She does not work|Simple past: I visited. Tanya: Did you visit?|Artikel: a (bunyi konsonan), an (bunyi vokal), the (sudah tertentu)|Preposisi waktu: in (bulan, tahun), on (hari), at (jam)|Panduan: dengarkan audio pemula, tirukan pelafalan, dan buat 5 kalimat tentang rutinitas|Baca teks pendek setiap hari lalu tandai subject, verb, dan object','always|selalu,never|tidak pernah,borrow|meminjam,lend|meminjamkan,arrive|tiba,leave|berangkat,cheap|murah,expensive|mahal,busy|sibuk,weather|cuaca'],
+['A2 — Dasar lanjut','Countable dan uncountable nouns: many books, much water|Comparative: taller than; superlative: the tallest|Past continuous: I was reading when you called|Future: be going to untuk rencana, will untuk keputusan spontan|Panduan: buat catatan harian 5 kalimat, lalu ubah ke bentuk lampau dan masa depan|Latih listening dengan dialog sehari-hari dan ulangi kalimatnya','quiet|tenang,noisy|berisik,careful|berhati-hati,healthy|sehat,usually|biasanya,already|sudah,yet|belum,although|meskipun,choose|memilih,decide|memutuskan'],
+['B1 — Menengah awal','Present perfect: I have lived here since 2020 (since titik waktu, for durasi)|Conditional 1: If it rains, I will stay. Conditional 2: If I had money, I would travel|Passive: The letter was sent|Reported speech: He said he was tired|Relative clause: who, which, that, whose|Panduan: baca artikel sesuai minat, catat frasa utuh, bukan kata terpisah|Latih speaking dengan metode shadowing dan rangkum podcast 1 menit','achieve|mencapai,improve|meningkatkan,although|meskipun,therefore|oleh karena itu,opportunity|kesempatan,challenge|tantangan,environment|lingkungan,reliable|dapat diandalkan,postpone|menunda,require|membutuhkan'],
+['B2 — Menengah atas','Past perfect: I had finished before noon|Third conditional: If I had known, I would have helped|Wish/if only untuk penyesalan dan harapan|Linking devices: nevertheless, whereas, consequently|Panduan: bandingkan dua artikel tentang isu yang sama dan catat perbedaan sudut pandang|Tulis esai argumentatif dengan tesis, bukti, dan sanggahan','whereas|sedangkan,nevertheless|meskipun demikian,consequently|akibatnya,assumption|asumsi,evidence|bukti,controversial|kontroversial,estimate|memperkirakan,consume|mengonsumsi,withdraw|menarik diri,regardless|terlepas dari'],
+['Lanjut C1','Inversion: Never have I seen such a thing|Mixed conditional: If I had studied medicine, I would be a doctor now|Cleft sentence: It was Dian who called|Hedging akademik: tends to, arguably, it could be said|Kolokasi: make a decision, conduct research, raise awareness|Panduan: baca artikel opini dan tandai klaim, bukti, serta asumsi|Latihan mandiri: tulis ringkasan 150 kata lalu revisi koherensi dan register','ubiquitous|ada di mana-mana,meticulous|sangat teliti,ambiguous|bermakna ganda,mitigate|meredakan dampak,coherent|runtut,pragmatic|praktis dan realistis,detrimental|merugikan,unprecedented|belum pernah terjadi,substantiate|menguatkan dengan bukti,notwithstanding|terlepas dari'],
+['Mahir C2','Nuansa makna: distinguish imply, infer, entail, dan presume|Register: bedakan gaya akademik, profesional, sastra, dan percakapan|Retorika: evaluasi concession, counterargument, dan qualification|Panduan: baca esai panjang, editorial, dan karya sastra dengan catatan kosakata kontekstual|Produksi: tulis argumen kompleks dan lakukan penyuntingan mandiri','eloquent|fasih dan ekspresif,nuanced|penuh nuansa,plausible|masuk akal,contentious|diperdebatkan,pervasive|tersebar luas,corroborate|menguatkan bukti,contemplate|merenungkan,articulate|mengungkapkan dengan jelas,discrepancy|ketidaksesuaian,exemplary|patut dicontoh']],
+Jepang:[
+['N5','Hiragana untuk kata asli, katakana untuk kata serapan, kanji untuk makna|A wa B desu = A adalah B; untuk bertanya tambahkan ka|Partikel: wa (topik), o (objek), ni (waktu/tujuan), de (tempat kegiatan)|Bentuk sopan: tabemasu, tabemasen, tabemashita|Salam: ohayō gozaimasu, konnichiwa, konbanwa','mizu (水)|air,hon (本)|buku,gakkō (学校)|sekolah,sensei (先生)|guru,tomodachi (友達)|teman,taberu (食べる)|makan,nomu (飲む)|minum,iku (行く)|pergi,ōkii (大きい)|besar,chiisai (小さい)|kecil'],
+['N4','Bentuk te: tabete kudasai (silakan makan), yonde imasu (sedang membaca)|Keinginan: ikitai desu (ingin pergi)|Alasan: kara atau node|Kemampuan: V-koto ga dekimasu|Pengalaman: V-ta koto ga arimasu','benkyō (勉強)|belajar,shigoto (仕事)|pekerjaan,ryokō (旅行)|perjalanan,yakusoku (約束)|janji,keiken (経験)|pengalaman,junbi (準備)|persiapan,isogashii (忙しい)|sibuk,muzukashii (難しい)|sulit,oboeru (覚える)|mengingat,tetsudau (手伝う)|membantu'],
+['N3','Dugaan: yō da atau rashii|Tujuan: yō ni (agar)|Pasif: homerareru (dipuji)|Kausatif: tabesaseru (menyuruh atau membiarkan makan)|Keigo: sonkeigo meninggikan lawan bicara, kenjōgo merendahkan diri|Panduan: baca berita pendek dan tandai pola tata bahasa|Latihan mandiri: buat jurnal 5 kalimat menggunakan pola N3','keizai (経済)|ekonomi,kankyō (環境)|lingkungan,shakai (社会)|masyarakat,eikyō (影響)|pengaruh,gen’in (原因)|penyebab,kekka (結果)|hasil,mokuteki (目的)|tujuan,doryoku (努力)|upaya,hitsuyō (必要)|perlu,kanōsei (可能性)|kemungkinan'],
+['N2','文脈 (ぶんみゃく): pahami makna dari konteks|～わけではない menyatakan tidak selalu demikian|～に違いない menyatakan keyakinan kuat|～ものの menyatakan kontras|Panduan: baca artikel opini sederhana, rangkum gagasan utama, dan catat kanji berdasarkan radikal|Latihan mandiri: tulis pendapat singkat memakai 3 pola N2','seikaku (正確)|akurat,kadai (課題)|tantangan/masalah,shisō (思想)|pemikiran,shōrai (将来)|masa depan,shūkan (習慣)|kebiasaan,shūchū (集中)|konsentrasi,shakai mondai (社会問題)|masalah sosial,shōko (証拠)|bukti,shūsei (修正)|revisi,shinkō (進行)|kemajuan'],
+['N1','Nuansa formal: ～にほかならない, ～を余儀なくされる|文語 dan 慣用句: kenali ungkapan formal serta idiom|Wacana: identifikasi tesis, sanggahan, implikasi, dan nada penulis|Panduan: baca editorial dan esai akademik; buat glosarium kanji tingkat lanjut|Latihan mandiri: tulis ringkasan kritis dan jelaskan pilihan diksi','kōmoku (項目)|butir,shiten (視点)|sudut pandang,shuchō (主張)|argumen/pernyataan,shōchō (象徴)|simbol,shōgai (障害)|hambatan,kanōsei (可能性)|kemungkinan,shisaku (施策)|kebijakan,tekiō (適応)|adaptasi,shōmei (証明)|pembuktian,shūfuku (修復)|pemulihan']],
+Jerman:[
+['A1','Kata ganti: ich, du, er/sie/es, wir, ihr, sie/Sie|Konjugasi: ich lerne, du lernst, er lernt, wir lernen|Artikel: der (maskulin), die (feminin), das (netral); jamak memakai die|Kata kerja di posisi kedua: Heute lerne ich Deutsch|Negasi: nicht untuk kata kerja atau sifat, kein untuk kata benda','das Wasser|air,das Buch|buku,die Schule|sekolah,der Lehrer|guru,der Freund|teman,essen|makan,trinken|minum,gehen|pergi,groß|besar,klein|kecil'],
+['A2','Perfekt: ich habe gelernt; kata kerja gerak memakai sein: ich bin gegangen|Akusatif: der berubah jadi den|Modal: können, müssen, wollen (kata kerja utama di akhir)|Setelah weil, kata kerja pindah ke akhir|Dativ: mit mir, bei dem Arzt','die Arbeit|pekerjaan,die Reise|perjalanan,der Termin|janji temu,die Erfahrung|pengalaman,die Prüfung|ujian,schwierig|sulit,beschäftigt|sibuk,sich erinnern|mengingat,helfen|membantu,vielleicht|mungkin'],
+['B1','Präteritum untuk bercerita: ich war, ich hatte, ich ging|Konjunktiv II: ich würde reisen, ich hätte Zeit|Pasif: Das Haus wird gebaut|Relativsatz: der Mann, der dort steht|um ... zu untuk menyatakan tujuan|Panduan: dengarkan podcast lambat, tulis ringkasan, lalu ceritakan ulang|Latihan mandiri: tulis email formal dan pengalaman masa lalu','die Wirtschaft|ekonomi,die Umwelt|lingkungan,die Gesellschaft|masyarakat,der Einfluss|pengaruh,die Ursache|penyebab,das Ergebnis|hasil,das Ziel|tujuan,die Bemühung|upaya,notwendig|perlu,die Möglichkeit|kemungkinan'],
+['B2','Konjunktiv I untuk kalimat tidak langsung|Nominalisierung: wegen des starken Regens|Passiv alternatif: sich lassen + Infinitiv|Konektor argumen: dennoch, hingegen, folglich|Panduan: baca berita DW, catat kolokasi, dan bandingkan opini dua sumber|Latihan mandiri: buat presentasi singkat dengan tesis dan bukti','die Voraussetzung|prasyarat,die Herausforderung|tantangan,die Auswirkung|dampak,berücksichtigen|mempertimbangkan,überzeugen|meyakinkan,zuverlässig|dapat diandalkan,vermeiden|menghindari,allerdings|namun,folglich|akibatnya,die Entwicklung|perkembangan'],
+['C1','Nuansa Konjunktiv dan gaya bahasa formal|Partizipialattribute untuk teks akademik|Nominalstil dan kohesi paragraf|Evaluasi argumen, asumsi, dan bias dalam teks|Panduan: baca esai panjang, rangkum dengan bahasa sendiri, dan diskusikan argumennya|Latihan mandiri: tulis Stellungnahme terstruktur dan revisi register','die Auffassung|pandangan,die Erkenntnis|temuan/pemahaman,die Maßnahme|langkah,konsistent|konsisten,zugrunde liegen|mendasari,die Schlussfolgerung|kesimpulan,die Einschränkung|batasan,abwägen|mempertimbangkan,die Umsetzung|penerapan,anspruchsvoll|menantang'],
+['C2','Gaya retoris tingkat lanjut dan idiom kontekstual|Bedakan implikasi, presuposisi, ironi, dan ambiguitas|Analisis teks sastra, akademik, dan kebijakan|Panduan: telaah teks autentik lintas genre, bangun glosarium, dan tulis kritik bernuansa|Latihan mandiri: susun esai sintesis dari beberapa sumber','vielschichtig|berlapis,zwiespältig|mendua,maßgeblich|menentukan,unverkennbar|tak terbantahkan,nuanciert|bernuansa,die Tragweite|cakupan dampak,die Abwägung|pertimbangan,der Sachverhalt|keadaan faktual,die Auseinandersetzung|pembahasan kritis,prägnant|ringkas dan tepat']]};
+const VB=pair('play|plays|played|playing,watch|watches|watched|watching,study|studies|studied|studying,cook|cooks|cooked|cooking,clean|cleans|cleaned|cleaning,walk|walks|walked|walking,visit|visits|visited|visiting,open|opens|opened|opening');
+const grammar=()=>{const[v,x,d,g]=pick(VB);return pick([[`She ___ every Sunday. (${v})`,x,v,g,d],[`They ___ yesterday. (${v})`,d,v,x,g],[`Look, he is ___ now. (${v})`,g,v,x,d],[`We will ___ tomorrow. (${v})`,v,x,d,g],[`I have already ___ it. (${v})`,d,v,x,g]])};
+const panel=()=>{O.hidden=false;O.scrollTop=0;document.body.style.overflow='hidden';$('#clock').textContent=''};
+const lesson=t=>{clearInterval(T);live=0;panel();Z.replaceChildren(el('h2',t))};
+let armed;$('#close').onclick=e=>{const b=e.target;if(live&&!armed){armed=1;b.textContent='Tap lagi untuk keluar';setTimeout(()=>{armed=0;b.textContent='✕ Tutup'},3000);return}armed=live=0;b.textContent='✕ Tutup';clearInterval(T);O.hidden=true;document.body.style.overflow=''};
+const points=t=>{const u=el('ul');t.split('|').forEach(x=>u.append(el('li',x)));return u};
+const latihan=(nama,label,f)=>el('button',label,'btn',()=>start(nama,[[nama,25,f]]));
+$('#subs').replaceChildren(
+...Object.entries(SUB).map(([n,[m,f]])=>card(n,'Materi, 30 soal',()=>{lesson(n);Z.append(points(m),latihan(n,'Latihan 30 soal, 25 menit',f))})),
+...Object.entries(LANG).map(([n,lv])=>card('Bahasa '+n,`${lv.length} tingkat • panduan belajar`,()=>{lesson('Bahasa '+n);lv.forEach(([t,m,v])=>{Z.append(el('h3',t),points(m));const vocab=el('details');vocab.append(el('summary','Kosakata inti'),points(v.split(',').map(x=>x.replace('|',' — ')).join('|')));Z.append(vocab,latihan(`Bahasa ${n} ${t}`,'Cek pemahaman kosakata',()=>mix(two(pair(v),w=>`Arti "${w}"?`,a=>`Bahasa ${n} dari "${a}"?`))))})})));
+function tkaMenu(n){lesson(n);const sma=n==='TKA SMA';
+if(!sma)Z.append(el('p','TKA SMP resmi hanya Bahasa Indonesia dan Matematika. Cabang lain di sini latihan tambahan.'));
+const mtk=()=>uniq(25,()=>pick([...BANK[n][1],...soalPM,...(sma?MAT2:[])])());
+[['Bahasa Indonesia (wajib)',30,()=>mix([...LBI(),...PBM(),...PPU()]).slice(0,30)],['Bahasa Inggris (wajib)',30,()=>mix([...LBE(),...uniq(10,grammar)])],['Matematika (wajib)',25,mtk]].forEach(([t,c,f])=>Z.append(el('button',`${t}: ${c} soal, 75 menit`,'btn',()=>start(`${n} ${t}`,[[t,75,f]]))));
+[1,2].forEach(k=>{const x=el('select');Object.keys(SUB).slice(0,4).forEach(o=>x.append(el('option',o)));x.selectedIndex=k;
+Z.append(el('h3',`Mata pelajaran pilihan ${k}: 25 soal, 60 menit`),x,el('button','Mulai pilihan '+k,'btn',()=>start(`${n} pilihan ${k}`,[[`Pilihan ${k}: ${x.value}`,60,()=>mix(SUB[x.value][1]()).slice(0,25)]])))})}
+
+/* jasa dan bantuan */
+$('#svcs').replaceChildren(...[['Desain poster','Promosi, event, sekolah'],['GFX dan logo','Banner, avatar, logo'],['Render C4D','Visual dan teks 3D'],['Edit foto','Retouch dan manipulasi'],['Pembuatan website','Landing page, web, portofolio']].map(([n,d])=>{const c=el('div','','card');c.style.marginTop='12px';c.append(el('b',n),el('div',d),el('button','Order via WhatsApp','btn',()=>wa('Halo Liamz, saya mau order: '+n)));return c}));
+$('#fab').onclick=()=>$('#cs').hidden=!$('#cs').hidden;
+$('#send').onclick=()=>wa('Lapor bug web BeSmart: '+$('#bug').value.trim());
+
+/* registrasi dan masuk */
+let reg=0,mem={};
+const users=()=>{try{return JSON.parse(localStorage.getItem('bs-users'))||mem}catch(e){return mem}};
+const hash=async t=>crypto.subtle?[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].join('.'):String([...t].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7));
+const say=t=>$('#msg').textContent=t;
+function mode(v){reg=v;$('#ltitle').textContent=v?'Registrasi akun':'Masuk ke BeSmart';$('#go').textContent=v?'Daftar':'Masuk';$('#swap').textContent=v?'Sudah punya akun? Masuk':'Belum punya akun? Registrasi';$('#pass').value='';$('#confirm').value='';$('#confirm-wrap').hidden=!v;$('#pass').autocomplete=v?'new-password':'current-password';say('')}
+const gate=ok=>{$('#login').hidden=ok;document.body.classList.toggle('locked',!ok);try{ok?sessionStorage.setItem('bs-now','1'):sessionStorage.removeItem('bs-now')}catch(e){}};
+$('#swap').onclick=()=>{mode(!reg);say('')};
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Lihat':'Tutup'});
+$('#go').onclick=async()=>{const n=$('#user').value.trim(),pw=$('#pass').value,U=users();
+if(!n||pw.length<6)return say('Isi username dan password (minimal 6 karakter).');
+if(reg&&pw!==$('#confirm').value)return say('Konfirmasi password belum sama.');
+const k='@'+n,h=await hash(n+':'+pw);
+if(reg){if(U[k])return say('Username sudah dipakai.');U[k]=h;mem=U;try{localStorage.setItem('bs-users',JSON.stringify(U))}catch(e){}mode(0);say('Akun jadi. Sekarang silakan masuk.')}
+else if(U[k]===h){$('#pass').value='';gate(true)}else say(U[k]?'Password salah.':'Akun belum ada, registrasi dulu.')};
+$('#out').onclick=()=>gate(false);
+try{if(sessionStorage.getItem('bs-now'))gate(true)}catch(e){}
+</script>
+</body>
+</html>
