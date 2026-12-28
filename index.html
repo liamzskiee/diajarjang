@@ -73,6 +73,15 @@ select{font:inherit;width:100%;padding:8px;border-radius:10px;background:var(--c
 #login h2{letter-spacing:.02em;text-shadow:0 0 16px #3278ff66}
 #user{border:1px solid #3978ff88;background:color-mix(in srgb,var(--card) 88%,#174bff);transition:.2s}#user:focus{outline:none;border-color:#20bfff;box-shadow:0 0 0 3px #258bff30,0 0 18px #258bff55}.auth-field{position:relative;margin:8px 0}.auth-field input{margin:0;padding-right:54px;border:1px solid #3978ff88;background:color-mix(in srgb,var(--card) 88%,#174bff);transition:.2s}.auth-field input:focus{outline:none;border-color:#20bfff;box-shadow:0 0 0 3px #258bff30,0 0 18px #258bff55}.eye{position:absolute;right:7px;top:50%;transform:translateY(-50%);padding:5px 9px;background:transparent!important;color:var(--ac)!important;box-shadow:none!important;border:1px solid var(--line)!important;font-size:.85rem}.auth-tag{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#42baff;margin-bottom:8px}
 body.locked :is(nav,main,footer,#fab,#cs){display:none}
+@keyframes popFeedback{0%{transform:scale(1)}45%{transform:scale(1.02)}100%{transform:scale(1)}}
+.ans-right{background:#16a34a!important;border-color:#4ade80!important;color:#fff!important;box-shadow:0 0 16px #22c55e88!important;animation:popFeedback .28s ease}
+.ans-wrong{background:#dc2626!important;border-color:#f87171!important;color:#fff!important;opacity:.88;animation:popFeedback .28s ease}
+.ans-lock{pointer-events:none}
+  #bug:focus,
+#bug:focus-visible {
+  outline: none;
+  border-color: #20bfff;
+  box-shadow: 0 0 0 3px #258bff38, 0 0 16px #20bfff88;}
 </style>
 </head>
 <body class="locked">
@@ -103,6 +112,26 @@ let th;try{th=localStorage.getItem('bs-theme')}catch(e){}
 root.dataset.theme=th||'dark';
 const clockNow=()=>{const d=new Date();$('#realtime').textContent=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);};clockNow();setInterval(clockNow,1000);
 $('#theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('bs-theme',t)}catch(e){}};
+let audioCtx;
+const getCtx=()=>{
+ if(!audioCtx){const C=window.AudioContext||window.webkitAudioContext;if(C)audioCtx=new C();}
+ if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+ return audioCtx;
+};
+const tone=(freq,dur,type='sine',delay=0,gainVal=0.12)=>{
+ const ctx=getCtx();if(!ctx)return;
+ const now=ctx.currentTime+delay;
+ const osc=ctx.createOscillator(),g=ctx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,now);
+ g.gain.setValueAtTime(0.0001,now);
+ g.gain.exponentialRampToValueAtTime(gainVal,now+0.015);
+ g.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+ osc.connect(g);g.connect(ctx.destination);
+ osc.start(now);osc.stop(now+dur+0.02);
+};
+const sfxTab=()=>{tone(520,0.07,'triangle',0,0.08);tone(780,0.09,'sine',0.045,0.08);};
+const sfxRight=()=>{tone(587.33,0.11,'triangle',0,0.13);tone(880,0.18,'sine',0.08,0.14);};
+const sfxWrong=()=>{tone(230,0.14,'sawtooth',0,0.1);tone(165,0.22,'sawtooth',0.1,0.1);};
 
 /* materi: [kategori, judul, poin|poin] — tambah sendiri di sini */
 const M=[
@@ -365,8 +394,24 @@ else if(S.n==='IQ'&&x.visual){
  Z.append(opts);
 }
 else{const[q,...o]=x;Z.append(el('div',q,'q'));
-mix(o).forEach(v=>Z.append(el('button',String(v),'opt',()=>{if(v===o[0])S.ok++;else S.wrong.push([q,v,o[0]]);next()})));
-Z.append(el('button','Lewati','opt off',()=>{S.wrong.push([q,'dilewati',o[0]]);next()}))}}
+ const btns=[];let locked=false;
+ mix(o).forEach(v=>{
+  const b=el('button',String(v),'opt',()=>{
+   if(S.n==='IQ'){
+    if(v===o[0])S.ok++;else S.wrong.push([q,v,o[0]]);
+    next();return;}
+   if(locked)return;locked=true;
+   btns.forEach(btn=>{
+    btn.classList.add('ans-lock',btn.dataset.val===String(o[0])?'ans-right':'ans-wrong');});
+   if(v===o[0]){S.ok++;sfxRight();}
+   else{S.wrong.push([q,v,o[0]]);sfxWrong();}
+   setTimeout(next,650);});
+  b.dataset.val=String(v);
+  btns.push(b);Z.append(b);});
+ Z.append(el('button','Lewati','opt off',()=>{
+  if(locked)return;locked=true;
+  if(S.n!=='IQ')sfxWrong();
+  S.wrong.push([q,'dilewati',o[0]]);next();}));}}
 function hasil(){live=0;$('#clock').textContent='';Z.innerHTML=`<p>Hasil ${S.n}</p>`;
 if(S.n==='EQ'){const a=Object.entries(S.asp),raw=a.reduce((t,x)=>t+x[1],0),total=Math.round(raw/200*100);Z.append(el('div',`Skor EQ: ${total}/100`,'big'),el('p','Skor total dihitung dari seluruh jawaban refleksi. Ini alat pengembangan diri, bukan tes psikologi atau diagnosis resmi.'));
 a.forEach(([k,v])=>{const score=Math.round(v/50*100);Z.append(el('div',`${k}: ${score}/100`),bar(score))});
@@ -387,8 +432,10 @@ Z.append(el('button','Ulangi dengan soal acak','btn',()=>start(S.n,S.sec)))}
 /* menu geser */
 const card=(t,d,fn)=>{const b=el('button','','card',fn);b.append(el('b',t),el('div',d));return b};
 const MENU=[['panduan','Panduan','Diri, karier, kuliah'],['pelajaran','Pelajaran','Materi dan latihan'],['tes','Tes','UTBK, IQ, EQ, TKA'],['jasa','Jasa','Desain dan web']];
-function buka(id){MENU.forEach(([k],i)=>{$('#'+k).hidden=k!==id;$('#menu').children[i].classList.toggle('on',k===id)})}
-$('#menu').replaceChildren(...MENU.map(([k,t,d])=>card(t,d,()=>buka(k))));buka('panduan');
+function buka(id,sound=false){
+ MENU.forEach(([k],i)=>{$('#'+k).hidden=k!==id;$('#menu').children[i].classList.toggle('on',k===id)});
+ if(sound)sfxTab();}
+$('#menu').replaceChildren(...MENU.map(([k,t,d])=>card(t,d,()=>buka(k,true))));buka('panduan',false);
 $('#tests').replaceChildren(...Object.entries(TES).map(([n,[d,sec]])=>card(n,d,()=>sec?start(n,sec):tkaMenu(n))));
 
 /* pelajaran */
